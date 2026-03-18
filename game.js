@@ -556,7 +556,7 @@ function generateNPCs() {
     const dialogues = [
         ["The wind carries tales of ancient shrines...","Seek the glowing doorways in the wilderness.","May your blade stay sharp, adventurer."],
         ["I once found a gem as big as my head!","The forest hides many secrets...","Watch out for the red creatures."],
-        ["Beautiful day for an adventure, isn\t it?","I heard there are 8 shrines in this land.","The mountains are impassable, but lovely to look at."],
+        ["Beautiful day for an adventure, isn't it?","I heard there are 8 shrines in this land.","The mountains are impassable, but lovely to look at."],
         ["*yawn* I was just taking a nap...","Have you tried dashing? Press SPACE!","Flowers are lovely this time of year."],
         ["Welcome to the meadows, traveler.","Defeat monsters for gems and hearts.","Upgrade your sword at the shrines!"]
     ];
@@ -678,10 +678,14 @@ function drawRain() {
 }
 
 // ---- DAY/NIGHT CYCLE ----
-function getNightFactor() {
-    dayTime += 0.0001;
+let cachedNightFactor = 0;
+function updateDayNight(dt) {
+    dayTime += dt * 0.02;
     const cycle = (Math.sin(dayTime) + 1) / 2;
-    return 1 - cycle;
+    cachedNightFactor = 1 - cycle;
+}
+function getNightFactor() {
+    return cachedNightFactor;
 }
 
 function drawDayNight() {
@@ -929,6 +933,7 @@ function gameLoop(timestamp) {
     updateItems(dt);
     updateParticles(dt);
     updateWeather(dt);
+    updateDayNight(dt);
     updateCamera(player);
 
     // Apply screen shake
